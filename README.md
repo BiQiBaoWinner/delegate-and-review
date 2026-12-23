@@ -2,6 +2,12 @@
 
 一个可跨项目使用的 Codex Skill。Codex 拆解任务、编写任务单并验收，DeepSeek V4.1 Flash 通过 CC Switch 执行范围明确的文本子任务。每次派工交付一个文本文件，例如 CSV、Markdown 或代码草稿。文件编辑、测试和最终交付由 Codex 负责。
 
+## 派工与验收流程
+
+![多层级派工与验收流程图](assets/delegate-and-review.png)
+
+[下载 Draw.io 可编辑源文件](assets/delegate-and-review.drawio)
+
 ## 安装
 
 已在 macOS 验证。需要 Codex、Python 3、VS Code 的 Claude Code 扩展、CC Switch 和有效的 OpenCode Go 订阅。脚本使用 Python 标准库，并在 VS Code 的默认扩展目录查找 Claude Code 内置的可执行文件。
