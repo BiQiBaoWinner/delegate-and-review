@@ -12,16 +12,34 @@
 
 已在 macOS 验证。需要 Codex、Python 3、VS Code 的 Claude Code 扩展、CC Switch 和有效的 OpenCode Go 订阅。脚本使用 Python 标准库，并在 VS Code 的默认扩展目录查找 Claude Code 内置的可执行文件。
 
-1. 从此仓库下载 ZIP 并解压，或克隆仓库。
-2. 将包含 `SKILL.md`、`scripts/` 和 `assets/` 的整个目录安装为 `~/.agents/skills/delegate-and-review/`。在解压或克隆得到的仓库根目录运行以下命令。如果已安装同名 Skill，请先检查本地版本再更新。
+### 从 GitHub 安装
 
-   ```sh
-   skill_dir="$HOME/.agents/skills/delegate-and-review"
-   mkdir -p "$HOME/.agents/skills"
-   mkdir "$skill_dir" && cp -R SKILL.md README.md scripts assets "$skill_dir/"
-   ```
+在终端复制运行下面的命令。需要 `curl` 和 `tar`，默认安装到 `~/.agents/skills/delegate-and-review/`。如果已存在同名目录，命令会提示并停止。
 
-3. 在任意项目打开新的 Codex 会话并选择 `$delegate-and-review`。如果技能列表未刷新，重启 Codex。 [Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills)
+```sh
+(
+  skills_dir="${CODEX_SKILLS_DIR:-$HOME/.agents/skills}"
+  skill_dir="$skills_dir/delegate-and-review"
+  if [ -e "$skill_dir" ] || [ -L "$skill_dir" ]; then
+    printf '已存在：%s\n' "$skill_dir" >&2
+    exit 1
+  fi
+  set -e
+  stage="$(mktemp -d)"
+  trap 'rm -r -- "$stage"' EXIT
+  curl -fsSL --max-time 120 \
+    https://codeload.github.com/BiQiBaoWinner/delegate-and-review/tar.gz/refs/heads/main \
+    -o "$stage/skill.tar.gz"
+  tar -xzf "$stage/skill.tar.gz" -C "$stage"
+  mkdir -p "$skills_dir"
+  mkdir "$skill_dir"
+  cp -R "$stage/delegate-and-review-main/." "$skill_dir/"
+)
+```
+
+如果下载的是 ZIP，把解压得到的文件夹重命名为 `delegate-and-review`，再移入 `~/.agents/skills/`。
+
+安装后，在任意项目打开新的 Codex 会话并选择 `$delegate-and-review`。如果技能列表未刷新，重启 Codex。 [Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills)
 
 ## 配置 CC Switch 和 OpenCode Go
 
